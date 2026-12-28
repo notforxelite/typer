@@ -11,3 +11,11 @@ end = time.time()
 print("you typed: ", typed)
 print("Time: ", end - start, "seconds")
 
+correct = 0
+for i in range(len(sentence)):
+    if i < len(typed) and typed[i] == sentence[i]:
+        correct += 1
+accuracy = correct / len(sentence) * 100
+print("accuracy: ", round(accuracy), "%")
+        
+
