@@ -1,7 +1,19 @@
-import time
 import curses
+import time
 
 sentence = "the quick brown fox jumps over the lazy dog"
+
+logo = [
+    "▀█▀ █ █ █▀█ █▀▀ █▀█",
+    " █  ▀█▀ █▀▀ █▀▀ █▀▄",
+    " ▀   ▀  ▀   ▀▀▀ ▀ ▀",
+]
+
+def center(stdscr, y, text, style=0):
+    h, w = stdscr.getmaxyx()
+    x = max(0, (w - len(text)) // 2)
+    stdscr.addstr(y, x, text, style)
+    return x
 
 def main(stdscr):
     curses.start_color()
@@ -16,17 +28,22 @@ def main(stdscr):
         if start:
             seconds = time.time() - start
 
-        stdscr.clear()
-        stdscr.addstr(1, 2, "type this:")
-        stdscr.addstr(3, 2, sentence)
+        stdscr.erase()
+        h, w = stdscr.getmaxyx()
+        top = max(0, (h - 9) // 2)
+
+        for n in range(len(logo)):
+            center(stdscr, top + n, logo[n], curses.A_BOLD)
+
+        left = center(stdscr, top + 4, sentence, curses.A_DIM)
         correct = 0
         for i in range(len(typed)):
             if typed[i] == sentence[i]:
                 color = curses.color_pair(1)
-                correct = correct +1
+                correct = correct + 1
             else:
                 color = curses.color_pair(2) | curses.A_UNDERLINE
-            stdscr.addstr(3, 2 + i, sentence[i], color)
+            stdscr.addstr(top + 4, left + i, sentence[i], color)
 
         wpm = 0
         accuracy = 0
@@ -34,13 +51,12 @@ def main(stdscr):
             wpm = (len(typed) / 5) / (seconds / 60)
         if typed:
             accuracy = correct / len(typed) * 100
-        stdscr.addstr(7, 2, f"WPM: {wpm:.0f}")
-        stdscr.addstr(8, 2, f"Accuracy: {accuracy:.0f}%")
-        stdscr.addstr(9, 2, f"Time: {seconds:.1f}s")
+        center(stdscr, top + 6, f"WPM: {wpm:.0f}   Accuracy: {accuracy:.0f}%   Time: {seconds:.1f}s")
 
         if len(typed) == len(sentence):
             break
-        stdscr.move(3, 2 + len(typed))
+
+        stdscr.move(top + 4, left + len(typed))
         try:
             key = stdscr.getkey()
         except curses.error:
@@ -53,7 +69,7 @@ def main(stdscr):
             typed = typed + key
 
     stdscr.timeout(-1)
-    stdscr.addstr(5, 2, "Done, press any key")
+    center(stdscr, top + 8, "Done, press any key")
     stdscr.getkey()
 
 curses.wrapper(main)
