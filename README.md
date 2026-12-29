@@ -17,7 +17,8 @@ my very first cli, a typing speed test cli made with python with a clean TUI
 # Setup
 1. Run `git clone https://github.com/notforxelite/typer.git`
 2. Run `cd typer`
-3. Run `python typer_xelite.py`
+3. Windows only: run `pip install windows-curses`
+4. Run `python typer_xelite.py`
 
 # my idea
 this is my very first cli, i wanted to try something new so i tried a cli and made typer . i tried tui too
@@ -32,9 +33,9 @@ only once finding a typo in the code
 # struggles
 some typos broke the whole thing , i had to fix them many times.
 
-# demo
-`pip install -i https://test.pypi.org/simple/ typer-xelite`
-`typer-xelite`
+# Demo
+Run `pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ typer-xelite`
+Then run `typer-xelite`
 
 # images
 ![typer screenshot](screeeenshot.png)
