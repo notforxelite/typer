@@ -14,10 +14,10 @@ my very first cli, a typing speed test cli made with python with a clean TUI
 10. live wpm
 11. live accuracy
 
-# setup
-1. run `git clone https://github.com/notforxelite/typer.git`
-2. cd typer
-3. python typer.py
+# Setup
+1. Run `git clone https://github.com/notforxelite/typer.git`
+2. Run `cd typer`
+3. Run `python typer_xelite.py`
 
 # my idea
 this is my very first cli, i wanted to try something new so i tried a cli and made typer . i tried tui too
@@ -26,10 +26,8 @@ this is my very first cli, i wanted to try something new so i tried a cli and ma
 basically, it checks your keys against the sentence. green means same key and red means not same.the times starts on your first key.
 
 # AI usage
-i used claude for some parts:
-1. the logo, i was messing up it made the logo
-2. centering everything
-so around 5-10%
+only once finding a typo in the code
+(i had used for logo then i changed and made mine)
 
 # struggles
 some typos broke the whole thing , i had to fix them many times.
@@ -43,4 +41,4 @@ typer-xelite
 
 #thank you
 
-thanks for reviwing my cli! byee have a great dy
+thanks for reviwing my cli! byee have a great day
