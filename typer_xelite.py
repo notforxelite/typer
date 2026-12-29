@@ -72,4 +72,8 @@ def main(stdscr):
     center(stdscr, top + 8, "Done, press any key")
     stdscr.getkey()
 
-curses.wrapper(main)
+def run():
+    curses.wrapper(main)
+
+if __name__ == "__main__":
+    run()
