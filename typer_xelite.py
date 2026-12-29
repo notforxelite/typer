@@ -4,10 +4,9 @@ import time
 sentence = "the quick brown fox jumps over the lazy dog"
 
 logo = [
-    "▀█▀ █ █ █▀█ █▀▀ █▀█",
-    " █  ▀█▀ █▀▀ █▀▀ █▀▄",
-    " ▀   ▀  ▀   ▀▀▀ ▀ ▀",
-]
+    "### # # #=# ### #=#",
+    " #  ### #=# #-- #=#",
+    " #   #  #   ### # \\",]
 
 def center(stdscr, y, text, style=0):
     h, w = stdscr.getmaxyx()
