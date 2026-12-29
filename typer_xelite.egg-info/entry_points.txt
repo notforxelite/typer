@@ -1,2 +1,0 @@
-[console_scripts]
-typer-xelite = typer_xelite:run
