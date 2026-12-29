@@ -1,4 +1,5 @@
 import curses
+import time
 
 sentence = "the quick brown fox jumps over the lazy dog"
 
@@ -13,9 +14,12 @@ def main(stdscr):
     stdscr.refresh()
 
     typed = ""
+    start = 0
     while len(typed) < len(sentence):
         stdscr.move(3, 2 + len(typed))
         key = stdscr.getkey()
+        if start == 0:
+            start = time.time()
         if key in ("KEY_BACKSPACE", "\x7f", "\b"):
             typed = typed[:-1]
         elif len(key) == 1:
@@ -28,6 +32,16 @@ def main(stdscr):
                 color = curses.color_pair(2) | curses.A_UNDERLINE
             stdscr.addstr(3, 2 + i, sentence[i], color)
 
+    seconds = time.time() - start
+    wpm = (len(sentence) / 5) / (seconds / 60)
+    correct = 0
+    for i in range (len(sentence)):
+        if typed[i] == sentence[i]:
+            correct = correct + 1
+    accuracy = correct / len(sentence) * 100
+    stdscr.addstr(7, 2, f"WPM: {wpm:.0f}")
+    stdscr.addstr(8, 2, f"Accuracy: {accuracy:.0f}%")
+    stdscr.addstr(9, 2, f"Time: {seconds:.1f}s")
     stdscr.addstr(5, 2, "Done, press any key")
     stdscr.getkey()
 
