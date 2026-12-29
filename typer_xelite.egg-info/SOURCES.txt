@@ -1,0 +1,8 @@
+README.md
+pyproject.toml
+typer_xelite.py
+typer_xelite.egg-info/PKG-INFO
+typer_xelite.egg-info/SOURCES.txt
+typer_xelite.egg-info/dependency_links.txt
+typer_xelite.egg-info/entry_points.txt
+typer_xelite.egg-info/top_level.txt

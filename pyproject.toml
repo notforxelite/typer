@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "typer-xelite"
+version = "0.1.0"
+description = "Typing speed test in the terminal"
+readme = "README.md"
+requires-python = ">=3.8"
+
+[project.scripts]
+typer-xelite = "typer_xelite:run"
+
+[tool.setuptools]
+py-modules = ["typer_xelite"]

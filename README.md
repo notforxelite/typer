@@ -35,7 +35,8 @@ so around 5-10%
 some typos broke the whole thing , i had to fix them many times.
 
 # demo
-bruh wait ill add it.
+pip install -i https://test.pypi.org/simple/ typer-xelite
+typer-xelite
 
 # images
 ![typer screenshot](screeenshot.png)
