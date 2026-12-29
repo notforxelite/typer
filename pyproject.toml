@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "typer-xelite"
-version = "0.1.1"
+version = "0.1.2"
 description = "Typing speed test in the terminal"
 readme = "README.md"
 requires-python = ">=3.8"
+dependencies = ["windows-curses; sys_platform == 'win32'"]
 
 [project.scripts]
 typer-xelite = "typer_xelite:run"
