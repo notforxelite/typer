@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: typer-xelite
-Version: 0.1.0
+Version: 0.1.1
 Summary: Typing speed test in the terminal
 Requires-Python: >=3.8
 Description-Content-Type: text/markdown
@@ -42,7 +42,8 @@ so around 5-10%
 some typos broke the whole thing , i had to fix them many times.
 
 # demo
-bruh wait ill add it.
+pip install -i https://test.pypi.org/simple/ typer-xelite
+typer-xelite
 
 # images
 ![typer screenshot](screeenshot.png)
