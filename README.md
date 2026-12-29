@@ -3,7 +3,7 @@ my very first cli, a typing speed test cli made with python with a clean TUI
 
 # FEATURES
 1. full screen tui in terminal
-2. block logo in center
+2. my custom logo in center
 3. all centered layout
 4. light text before you type
 5. green for correct letters
@@ -33,11 +33,11 @@ only once finding a typo in the code
 some typos broke the whole thing , i had to fix them many times.
 
 # demo
-pip install -i https://test.pypi.org/simple/ typer-xelite
-typer-xelite
+`pip install -i https://test.pypi.org/simple/ typer-xelite`
+`typer-xelite`
 
 # images
-![typer screenshot](screeenshot.png)
+![typer screenshot](screeeenshot.png)
 
 #thank you
 
